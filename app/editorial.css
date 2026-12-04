@@ -41,3 +41,7 @@ button,.btn-gold,.btn-line{border-radius:3px}
 .pan-page button:active:not(:disabled){filter:brightness(.94)}
 .pan-page ::selection{background:var(--gold-soft);color:var(--ink)}
 @media(max-width:600px){.pan-page .modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pan-page .systems{grid-template-columns:repeat(2,minmax(0,1fr))}.pan-page :is(input,select,textarea){font-size:1rem}.pan-page .topbar{gap:2px}.pan-page .topbar .acct{display:none}}
+
+.pan-page .reading-privacy{border-top:1px solid var(--line);margin-top:24px;padding-top:18px;font-size:.875rem;line-height:1.8}.pan-page .reading-privacy .check{min-height:44px;align-items:center}.pan-page .time-notice{font-size:.875rem;line-height:1.8;padding:12px;border-left:2px solid var(--gold);background:var(--well)}.pan-page .local-records{margin:20px 0}.pan-page .local-records .ghost{width:auto;min-height:44px;margin-right:12px}
+
+.pan-page .reading-privacy input[type=checkbox]{width:18px;height:18px;min-height:18px;flex:0 0 18px;accent-color:var(--seal)}

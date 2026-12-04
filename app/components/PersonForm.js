@@ -33,7 +33,7 @@ export function personPayload(p) {
   const c = PLACES[p.country]?.[p.city] || [1.35, 103.82, 8];
   return {
     name: p.name, gender: p.gender, year: +year, month: +month, day: +day,
-    hour: p.hourUnknown ? 12 : +p.hour, minute: p.hourUnknown ? 0 : +p.minute, hourUnknown: !!p.hourUnknown,
+    hour: p.hourUnknown ? null : +p.hour, minute: p.hourUnknown ? null : +p.minute, hourUnknown: !!p.hourUnknown,
     latitude: c[0], longitude: c[1], tzHours: c[2], useTrueSolar: !!p.useTrueSolar && !p.hourUnknown,
     birthplace: p.city, calendarInput: p.calendar, lunarLeap: !!p.lunarLeap,
   };
@@ -75,6 +75,7 @@ export default function PersonForm({ value, onChange, label, compact = false }) 
         <label>{t("mi")} <select value={value.minute} onChange={set("minute")} disabled={value.hourUnknown}>{[...Array(60)].map((_, i) => <option key={i}>{i}</option>)}</select></label>
         <label className="check"><input type="checkbox" checked={value.hourUnknown} onChange={set("hourUnknown")} /> {t("hour_unknown")}</label>
       </div>
+      {value.hourUnknown && <p className="muted time-notice" role="status">{t("unknown_time_notice")}</p>}
       {!compact && (
         <div className="row">
           <label>{t("country")} <select value={value.country} onChange={set("country")}>{Object.keys(PLACES).map((c) => <option key={c}>{c}</option>)}</select></label>

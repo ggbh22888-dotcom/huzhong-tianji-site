@@ -5,6 +5,8 @@ import { prepare } from "@/lib/reading-charts";
 import { buildSystemPrompt } from "@/lib/prompts";
 import { readingOptions } from "@/lib/reading-options.mjs";
 
+import { unavailableReading } from "@/lib/reading-scope.mjs";
+
 export const runtime = "nodejs";
 export const maxDuration = 120;
 
@@ -19,6 +21,9 @@ export async function POST(req) {
 
   const header = JSON.stringify({ charts: payload }) + "\n\n";
   const enc = new TextEncoder();
+
+  const unavailable = unavailableReading(payload, lang);
+  if (unavailable) return new Response(header + unavailable, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
 
   if (!process.env.ANTHROPIC_API_KEY) {
     return new Response(header + "解读服务暂未就绪。目前可以查看排盘结果，请稍后再试。", { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });

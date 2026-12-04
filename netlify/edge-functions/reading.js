@@ -2,6 +2,8 @@ import { buildSystemPrompt } from "../../lib/prompts.js";
 import { forwardText } from "../../lib/anthropic-text-stream.mjs";
 import { readingOptions } from "../../lib/reading-options.mjs";
 
+import { unavailableReading } from "../../lib/reading-scope.mjs";
+
 export default async function reading(request) {
   if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
   const raw = await request.text();
@@ -29,6 +31,8 @@ export default async function reading(request) {
     async start(controller) {
       const emit = text => { if (!cancelled) controller.enqueue(encoder.encode(text)); };
       emit(JSON.stringify({ charts }) + "\n\n");
+      const unavailable = unavailableReading(charts, lang);
+      if (unavailable) { emit(unavailable); controller.close(); return; }
       if (!key) {
         emit("解读服务暂未就绪，请稍后再试。");
         controller.close();
