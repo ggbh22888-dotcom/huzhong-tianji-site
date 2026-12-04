@@ -89,7 +89,7 @@ function Pan() {
   const showSystems = ["single", "multi", "predict"].includes(mode);
 
   return (
-    <main>
+    <main className="pan-page">
       <TopBar onNew={() => { setResult(null); setCastValues(null); setGranted(false); setQuestion(""); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
       <header>
         <h1>壺中天機</h1>
@@ -97,7 +97,7 @@ function Pan() {
         <nav className="crumbs"><a href="/">{t("nav_home")}</a> · <a href="/tools">{t("nav_tools")}</a> · <a href="/articles">{t("nav_articles")}</a> · <a href="/classics">{t("nav_classics")}</a></nav>
       </header>
 
-      <nav className="modes">{MODES.map(([k, l]) => <button key={k} type="button" className={mode === k ? "on" : ""} title={t("m_" + k)} onClick={() => { setMode(k); setResult(null); setCastValues(null); setGranted(false); }}>{l}{lang !== "zh-CN" && lang !== "zh-TW" && <small>{t("m_" + k)}</small>}</button>)}</nav>
+      <nav className="modes">{MODES.map(([k, l]) => <button key={k} type="button" className={mode === k ? "on" : ""} aria-pressed={mode === k} title={t("m_" + k)} onClick={() => { setMode(k); setResult(null); setCastValues(null); setGranted(false); }}>{l}{lang !== "zh-CN" && lang !== "zh-TW" && <small>{t("m_" + k)}</small>}</button>)}</nav>
 
       <form onSubmit={submit} className="card">
         {showSystems && (

@@ -90,3 +90,7 @@ h2.title,.hzc-intro h2{font-size:32px;line-height:1.4}.kicker,.hzc-kicker{font-s
 @keyframes steam-sway{0%,100%{transform:skewX(-1deg) scaleX(.99);opacity:.28}50%{transform:skewX(1.8deg) scaleX(1.025);opacity:.38}}
 @keyframes steam-rise{0%{transform:translate3d(0,2.5%,0) scale(.98,.96);opacity:0}20%{opacity:.46}60%{opacity:.34}100%{transform:translate3d(1.5%,-6%,0) scale(1.05,1.07);opacity:0}}
 @media(max-width:620px){.motion-toggle{left:22px;bottom:22px;font-size:10px;padding-inline:11px}}
+
+/* Shared, quiet interaction feedback. */
+a,button{touch-action:manipulation}button:active:not(:disabled),a.btn:active,.actions a:active{filter:brightness(.94)}
+::selection{background:#d6c49b;color:#1f1c19}
