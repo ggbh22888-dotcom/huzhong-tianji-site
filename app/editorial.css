@@ -17,3 +17,27 @@ button,.btn-gold,.btn-line{border-radius:3px}
 :root[data-theme="dark"] .modes button.on,:root[data-theme="dark"] .btn-gold{color:var(--on-gold)}
 :root[data-theme="dark"] .modes button.on:hover,:root[data-theme="dark"] form>button:hover:not(:disabled){background:#efaa96;color:#211e19}
 :root[data-theme="dark"] .cta{background:var(--card)}
+
+/* Comfortable controls without changing the chart canvas. */
+.pan-page .modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:24px}
+.pan-page .modes button{width:100%;min-width:0;line-height:1.5;padding:10px 6px;letter-spacing:.02em}
+.pan-page .modes small{line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
+.pan-page .systems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-bottom:24px;margin-bottom:24px}
+.pan-page .systems>.muted{grid-column:1/-1;margin-bottom:2px;font-size:.875rem}
+.pan-page .sys-pick{min-height:46px;margin:0;padding:8px 10px;flex-wrap:wrap;justify-content:center;line-height:1.5}
+.pan-page .sys-pick.on{box-shadow:inset 0 -2px var(--seal)}
+.pan-page .sys-pick.on::before{content:'✓';font-size:.8em}
+.pan-page .sys-en{flex-basis:100%;text-align:center}
+.pan-page .topbar{flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.pan-page .topbar button,.pan-page .topbar a{width:44px;height:44px;flex-shrink:0}
+.pan-page .zoomctl{height:46px;padding:0 2px}
+.pan-page .zoomctl b{font-variant-numeric:tabular-nums}
+.topbar .langmenu{top:calc(100% + 8px);border-radius:4px}
+.topbar .langmenu li{padding:0;display:block;border-radius:0}
+.topbar .langmenu li button{width:100%;height:auto;min-height:44px;padding:10px 14px;justify-content:space-between;gap:20px;border-radius:2px;color:var(--ink);font-size:.95rem;text-align:left;line-height:1.4}
+.topbar .langmenu button[aria-pressed=true]{background:var(--well);color:var(--seal)}
+.pan-page input,.pan-page textarea{caret-color:var(--seal)}
+.pan-page :is(button,a,label.sys-pick){touch-action:manipulation}
+.pan-page button:active:not(:disabled){filter:brightness(.94)}
+.pan-page ::selection{background:var(--gold-soft);color:var(--ink)}
+@media(max-width:600px){.pan-page .modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pan-page .systems{grid-template-columns:repeat(2,minmax(0,1fr))}.pan-page :is(input,select,textarea){font-size:1rem}.pan-page .topbar{gap:2px}.pan-page .topbar .acct{display:none}}
