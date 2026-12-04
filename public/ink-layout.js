@@ -3,6 +3,7 @@
   'use strict';
   const grid = document.getElementById('svcGrid');
   const language = () => document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+  const serviceSlugs = ['vessel-key','life-book','personal-compass','personal-guide','live-reading','numero-decoding','numero-unlock','twelve-month-journey'];
   function decorateServices() {
     if (!grid) return;
     [...grid.children].forEach((card, i) => {
@@ -11,6 +12,17 @@
       let number = top.querySelector('.svc-index');
       if (!number) { number = document.createElement('span'); number.className = 'svc-index'; number.setAttribute('aria-hidden', 'true'); top.prepend(number); }
       number.textContent = '壹贰叁肆伍陆柒捌'[i] || String(i + 1);
+      let details = card.querySelector('.svc-detail-link');
+      if (!details && serviceSlugs[i]) {
+        details = document.createElement('a');
+        details.className = 'svc-detail-link';
+        card.insertBefore(details, card.querySelector('.btn'));
+      }
+      if (details) {
+        details.href = '/services/' + serviceSlugs[i] + '.html?lang=' + language();
+        details.textContent = language() === 'zh' ? '查看完整服务 →' : 'View full details →';
+        details.setAttribute('aria-label', (language() === 'zh' ? '查看详情：' : 'View details: ') + card.querySelector('h3').textContent);
+      }
       const price = top.querySelector('.svc-price');
       if (price) card.insertBefore(price, card.querySelector('ul'));
       if (card.querySelector('.hot')) {
