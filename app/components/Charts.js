@@ -1,5 +1,6 @@
 "use client";
 // Charts — renders whatever chart systems came back from the API
+import { useLang } from "./Lang";
 import ReactMarkdown from "react-markdown";
 import { useState, useEffect } from "react";
 
@@ -148,12 +149,13 @@ export function HumanDesign({ c }) {
 }
 
 export function ChartSet({ charts, title }) {
+  const { t } = useLang();
   if (!charts) return null;
   return (
     <div className="chartset">
       {title && <h3>{title}</h3>}
-      {charts.timeNotice && <p className="time-notice" role="status">{charts.timeNotice}</p>}
-      {Object.entries(charts).filter(([, value]) => value?.error).map(([name, value]) => <p className="muted" key={name}>{name}：{value.error}</p>)}
+      {charts.timeNotice && <p className="time-notice" role="status">{t("unknown_time_notice")}</p>}
+      {Object.entries(charts).filter(([, value]) => value?.error && !(charts.timeNotice && value.code === "BIRTH_TIME_REQUIRED")).map(([name, value]) => <p className="muted" key={name}>{name}：{value.error}</p>)}
       <Bazi c={charts["八字"]} /><Ziwei c={charts["紫微"]} /><Qizheng c={charts["七政四余"]} /><Western c={charts["西洋星盘"]} /><Vedic c={charts["吠陀"]} />
       <Numerology c={charts["灵数"]} /><Maya c={charts["玛雅"]} /><HumanDesign c={charts["人类图"]} />
     </div>
