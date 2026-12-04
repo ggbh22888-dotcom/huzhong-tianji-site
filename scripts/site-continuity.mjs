@@ -57,3 +57,4 @@ assert.deepEqual(inlineScripts(html), inlineScripts(source), 'An original inline
 for (const id of ['services', 'draw', 'daily', 'book']) assert.ok(html.includes(`id="${id}"`));
 if (html !== source) await writeFile(file, html);
 console.log('Site continuity: homepage preserved; navigation, discovery cards and presentation linked.');
+await import('./service-pages.mjs');

@@ -228,6 +228,49 @@ with sync_playwright() as p:
         assert not errors, f'Motion browser errors: {errors}'
         results.append({'viewport':'1280x720', 'locale':'en-GB', 'case':'artwork-motion', 'status':'passed'})
         context.close()
+        # Every service card opens the matching complete, readable detail page.
+        for width in [1280, 390]:
+            context = browser.new_context(viewport={'width':width, 'height':900}, reduced_motion='reduce')
+            page = context.new_page()
+            for lang in ['zh', 'en']:
+                page.goto(BASE + '/', wait_until='domcontentloaded')
+                expect(page.locator('#hzp-dialog')).to_be_visible(timeout=15000)
+                page.get_by_role('button', name='关闭 / Close', exact=True).click()
+                expect(page.locator('#hzp-dialog')).not_to_be_visible()
+                page.locator('#btn-' + lang).click()
+                expect(page.locator('.svc-detail-link')).to_have_count(8)
+                catalogue = page.locator('#svcGrid .svc').evaluate_all("""cards => cards.map(c => ({
+                    name:c.querySelector('h3').textContent,
+                    price:c.querySelector('.svc-price').textContent.trim(),
+                    features:Array.from(c.querySelectorAll('li')).map(e=>e.textContent),
+                    order:c.querySelector('a[href^="https://buy.stripe.com/"]').href,
+                    detail:c.querySelector('.svc-detail-link').href
+                }))""")
+                assert len(set(c['detail'] for c in catalogue)) == 8
+                # Native link click also exercises the stretched card target and history.
+                page.locator('.svc-detail-link').first.click()
+                expect(page.locator('article:visible h1')).to_have_text(catalogue[0]['name'])
+                page.go_back(wait_until='domcontentloaded')
+                for item in catalogue:
+                    response = page.goto(item['detail'], wait_until='domcontentloaded')
+                    assert response.status == 200
+                    sheet = page.locator('article:visible')
+                    expect(sheet.locator('h1')).to_have_text(item['name'])
+                    assert sheet.locator('li').all_text_contents() == item['features']
+                    assert ''.join(sheet.locator('.price').inner_text().split()) == ''.join(item['price'].split())
+                    expect(page.locator('a.order')).to_have_attribute('href', item['order'])
+                    before = sheet.locator('li').first.evaluate('(el)=>parseFloat(getComputedStyle(el).fontSize)')
+                    page.locator('#enlarge').click()
+                    expect(page.locator('#enlarge')).to_have_attribute('aria-pressed','true')
+                    after = sheet.locator('li').first.evaluate('(el)=>parseFloat(getComputedStyle(el).fontSize)')
+                    assert after > before
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2')
+                    expect(page.locator('.reading-tools a')).to_have_attribute('href','/#services')
+                    page.reload(wait_until='domcontentloaded')
+                    expect(page.locator('article:visible h1')).to_have_text(item['name'])
+                page.screenshot(path=str(OUT / f'service-detail-{width}-{lang}.png'), full_page=True)
+                results.append({'viewport':str(width), 'locale':lang, 'case':'eight-service-details', 'status':'passed'})
+            context.close()
     finally:
         browser.close()
         (OUT / 'results.json').write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')

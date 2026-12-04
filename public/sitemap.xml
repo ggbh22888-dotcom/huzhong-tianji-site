@@ -6,4 +6,12 @@
   <url><loc>https://huzhongtianji.netlify.app/tools</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://huzhongtianji.netlify.app/articles</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://huzhongtianji.netlify.app/classics</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://huzhongtianji.netlify.app/services/vessel-key.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://huzhongtianji.netlify.app/services/life-book.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://huzhongtianji.netlify.app/services/personal-compass.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://huzhongtianji.netlify.app/services/personal-guide.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://huzhongtianji.netlify.app/services/live-reading.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://huzhongtianji.netlify.app/services/numero-decoding.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://huzhongtianji.netlify.app/services/numero-unlock.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://huzhongtianji.netlify.app/services/twelve-month-journey.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
