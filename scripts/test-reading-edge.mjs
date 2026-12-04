@@ -51,3 +51,18 @@ test('edge returns charts immediately while provider is still waiting', async()=
     assert.equal(text,'完整解读正文');
   } finally {globalThis.fetch=originalFetch;delete globalThis.Netlify;release();}
 });
+
+test('edge never calls the provider when all selected charts are unavailable', async()=>{
+  const originalFetch=globalThis.fetch;
+  globalThis.Netlify={env:{get:()=> 'test-only'}};
+  let calls=0;
+  globalThis.fetch=async(url)=>{
+    calls++; assert.match(String(url),/api\/chart-data/);
+    return Response.json({charts:{mode:'single',charts:{systems:[],input:{hourUnknown:true}}},lang:'en'});
+  };
+  try {
+    const response=await reading(new Request('https://example.test/api/reading',{method:'POST',body:'{}'}));
+    assert.match(await response.text(),/No AI reading was requested/);
+    assert.equal(calls,1);
+  } finally {globalThis.fetch=originalFetch;delete globalThis.Netlify;}
+});

@@ -152,6 +152,8 @@ export function ChartSet({ charts, title }) {
   return (
     <div className="chartset">
       {title && <h3>{title}</h3>}
+      {charts.timeNotice && <p className="time-notice" role="status">{charts.timeNotice}</p>}
+      {Object.entries(charts).filter(([, value]) => value?.error).map(([name, value]) => <p className="muted" key={name}>{name}：{value.error}</p>)}
       <Bazi c={charts["八字"]} /><Ziwei c={charts["紫微"]} /><Qizheng c={charts["七政四余"]} /><Western c={charts["西洋星盘"]} /><Vedic c={charts["吠陀"]} />
       <Numerology c={charts["灵数"]} /><Maya c={charts["玛雅"]} /><HumanDesign c={charts["人类图"]} />
     </div>

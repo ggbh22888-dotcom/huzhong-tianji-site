@@ -297,6 +297,54 @@ with sync_playwright() as p:
             page.screenshot(path=str(OUT / f'pan-controls-{width}.png'), full_page=True)
             results.append({'viewport':str(width), 'case':'pan-keyboard-language', 'status':'passed'})
             context.close()
+        # Synthetic responses only: verify storage consent without paid AI calls.
+        for width in [390, 1280]:
+            context = browser.new_context(viewport={'width':width, 'height':844}, locale='en-GB')
+            page = context.new_page()
+            payload = {'charts': {'mode':'single','charts':{'systems':[]}}, 'reading':'Synthetic privacy test'}
+            page.route('**/api/reading', lambda route: route.fulfill(status=200, content_type='text/plain', body=json.dumps({'charts':payload['charts']})+'\n\n'+payload['reading']))
+            page.goto(BASE + '/pan', wait_until='domcontentloaded')
+            consent=page.get_by_role('checkbox', name='Save this and future readings in this browser', exact=True)
+            expect(consent).not_to_be_checked()
+            submit=page.locator('form > button').last
+            submit.click()
+            expect(page.locator('.reading')).to_contain_text('Synthetic privacy test')
+            assert page.evaluate("localStorage.getItem('hztj.history.v1')") is None
+            assert page.evaluate("localStorage.getItem('hztj.lastPerson.v1')") is None
+            consent.check()
+            submit.click()
+            expect(page.get_by_role('button',name='Clear saved readings and birth details',exact=True)).to_be_visible()
+            assert len(json.loads(page.evaluate("localStorage.getItem('hztj.history.v1')"))) == 1
+            consent.uncheck()
+            submit.click()
+            expect(submit).to_be_enabled()
+            assert len(json.loads(page.evaluate("localStorage.getItem('hztj.history.v1')"))) == 1
+            page.reload(wait_until='domcontentloaded')
+            expect(consent).not_to_be_checked()
+            page.get_by_role('button',name='Clear saved readings and birth details',exact=True).click()
+            page.get_by_role('button',name='Cancel',exact=True).click()
+            assert page.evaluate("localStorage.getItem('hztj.history.v1')") is not None
+            page.get_by_role('button',name='Clear saved readings and birth details',exact=True).click()
+            page.get_by_role('button',name='Confirm clear',exact=True).click()
+            expect(page.get_by_role('status')).to_contain_text('Saving is off')
+            assert page.evaluate("localStorage.getItem('hztj.history.v1')") is None
+            assert page.evaluate("localStorage.getItem('hztj.lastPerson.v1')") is None
+            page.get_by_role('checkbox',name='Hour unknown',exact=True).check()
+            expect(page.locator('.person .time-notice')).to_be_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2')
+            results.append({'viewport':str(width),'case':'local-storage-consent','status':'passed'})
+            context.close()
+
+        # Real deterministic endpoint, without any interpretation/provider request.
+        context = browser.new_context()
+        response = context.request.post(BASE + '/api/chart-data', data={'mode':'horoscope','period':'today','person':{'year':1990,'month':1,'day':1,'hour':None,'minute':None,'hourUnknown':True,'gender':'女'}})
+        assert response.status == 200
+        unknown = response.json()['charts']
+        assert unknown['charts']['西洋星盘']['code'] == 'BIRTH_TIME_REQUIRED'
+        assert unknown['charts']['八字']['code'] == 'BIRTH_TIME_REQUIRED'
+        assert unknown['scopeNotice']
+        assert all('house' not in planet for planet in unknown['transitsNow']['transits'])
+        context.close()
     finally:
         browser.close()
         (OUT / 'results.json').write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')

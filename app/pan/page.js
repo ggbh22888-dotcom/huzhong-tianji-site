@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PersonForm, { emptyPerson, personPayload } from "@/app/components/PersonForm";
 import { ChartSet, Tarot, Gua, Reading, Transits, Hexagram } from "@/app/components/Charts";
 import CoinCast from "@/app/components/CoinCast";
@@ -14,8 +14,7 @@ const MODES = [
 ];
 const SYSTEMS = ["八字", "紫微", "七政四余", "西洋星盘", "吠陀", "玛雅", "人类图", "灵数"];
 const SYS_EN = { 八字: "BaZi", 紫微: "Zi Wei", 七政四余: "Qi Zheng", 西洋星盘: "Western", 吠陀: "Vedic", 玛雅: "Maya", 人类图: "Human Design", 灵数: "Numerology" };
-const LAST_KEY = "hztj.lastPerson.v1";
-const HIST_KEY = "hztj.history.v1";
+import { HISTORY_KEY, PERSON_KEY as LAST_KEY, SAVE_KEY, loadHistory, saveReading, clearReadings } from "@/lib/reading-history.mjs";
 
 export default function Home() { return <LangProvider><Pan /></LangProvider>; }
 
@@ -49,8 +48,33 @@ function Pan() {
   const [hasLast, setHasLast] = useState(false);
   const fillLast = () => { try { const v = JSON.parse(localStorage.getItem(LAST_KEY)); if (v) setP1(v); } catch {} };
 
-  useEffect(() => { try { setHistory(JSON.parse(localStorage.getItem(HIST_KEY) || "[]")); setHasLast(!!localStorage.getItem(LAST_KEY)); } catch {} }, []);
-  const saveHistory = (entry) => { try { const h = [entry, ...history].slice(0, 20); setHistory(h); localStorage.setItem(HIST_KEY, JSON.stringify(h)); } catch {} };
+  const [saveEnabled, setSaveEnabled] = useState(false);
+  const [clearConfirm, setClearConfirm] = useState(false);
+  const [storageMessage, setStorageMessage] = useState("");
+  const saveRef = useRef(false);
+  const storageEpoch = useRef(0);
+  useEffect(() => {
+    const sync = () => { try {
+      setHistory(loadHistory(localStorage)); setHasLast(!!localStorage.getItem(LAST_KEY));
+      saveRef.current = localStorage.getItem(SAVE_KEY) === "true";
+      setSaveEnabled(saveRef.current); storageEpoch.current++;
+    } catch { setStorageMessage("storage_failed"); } };
+    sync();
+    const onStorage = (e) => { if (!e.key || [HISTORY_KEY, LAST_KEY, SAVE_KEY].includes(e.key)) sync(); };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+  function toggleSaving(enabled) {
+    storageEpoch.current++; saveRef.current = false;
+    try { localStorage.setItem(SAVE_KEY, String(enabled)); saveRef.current = enabled; setSaveEnabled(enabled); setStorageMessage(""); }
+    catch { setSaveEnabled(false); setStorageMessage("storage_failed"); }
+  }
+  function clearSaved() {
+    storageEpoch.current++; saveRef.current = false; setSaveEnabled(false);
+    try { clearReadings(localStorage); setHistory([]); setHasLast(false); setStorageMessage("storage_cleared"); }
+    catch { setStorageMessage("storage_failed"); }
+    setClearConfirm(false);
+  }
 
   const toggleSystem = (s) => setSystems((cur) => cur.includes(s) ? (cur.length > 1 ? cur.filter((x) => x !== s) : cur) : [...cur, s]);
 
@@ -72,14 +96,22 @@ function Pan() {
   async function submit(e) {
     e.preventDefault();
     setLoading(true); setError(""); setResult(null);
+    const saveAtStart = saveRef.current;
+    const requestEpoch = storageEpoch.current;
     const abort = new AbortController();
     const timeout = setTimeout(() => abort.abort(), 120000);
     try {
       const res = await fetch("/api/reading", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...buildBody(), lang }), signal: abort.signal });
       if (!res.ok) throw new Error((await res.json()).error || res.statusText);
       const { charts, reading } = await readReadingStream(res.body, setResult);
-      saveHistory({ at: Date.now(), mode, charts, reading });
-      try { localStorage.setItem(LAST_KEY, JSON.stringify(p1)); } catch {}
+      if (saveAtStart && saveRef.current && requestEpoch === storageEpoch.current) {
+        try {
+          const hasPerson = !["tarot", "yijing", "jiaobei"].includes(mode) && !(mode === "horoscope" && !knowBirth) && !(mode === "dream" && !withOwner);
+          if (saveReading(localStorage, { at: Date.now(), mode, charts, reading }, hasPerson ? p1 : null)) {
+            setHistory(loadHistory(localStorage)); setHasLast(!!localStorage.getItem(LAST_KEY));
+          }
+        } catch { setStorageMessage("storage_failed"); }
+      }
     } catch (err) {
       setError(err.name === "AbortError" ? "解读等待时间较长，本次未能完成，请稍后重新开启。" : /[\u4e00-\u9fff]/.test(err.message) ? err.message : "解读服务连接中断，本次未能完成。排盘结果仍可查看，请稍后重试。");
     }
@@ -184,12 +216,25 @@ function Pan() {
           {withOwner && <PersonForm value={p1} onChange={setP1} compact />}
         </>}
 
+        {mode !== "jiaobei" && <div className="reading-privacy">
+          <p>{t("reading_data_notice")}</p>
+          <label className="check"><input type="checkbox" checked={saveEnabled} onChange={(e) => toggleSaving(e.target.checked)} />{t("save_readings")}</label>
+          <p className="small muted">{t("save_readings_note")}</p>
+        </div>}
         {mode !== "jiaobei" && <button disabled={loading || (mode === "yijing" && !castValues)}>{loading ? t("loading") : mode === "yijing" ? t("interpret") : t("open")}</button>}
         {error && <p className="error">{error}</p>}
       </form>
 
       {result && <Result mode={mode} data={result} loading={loading} error={error} />}
 
+      <section className="local-records" aria-label={t("local_records")}>
+        {(history.length > 0 || hasLast) && (clearConfirm ? <div>
+          <p>{t("clear_confirm")}</p>
+          <button type="button" className="ghost" onClick={clearSaved}>{t("clear_yes")}</button>
+          <button type="button" className="ghost" onClick={() => setClearConfirm(false)}>{t("clear_cancel")}</button>
+        </div> : <button type="button" className="ghost" onClick={() => setClearConfirm(true)}>{t("clear_records")}</button>)}
+        {storageMessage && <p role="status">{t(storageMessage)}</p>}
+      </section>
       {history.length > 0 && !result && (
         <section className="card">
           <h3>{t("history")}</h3>
@@ -213,6 +258,7 @@ function Result({ data, loading, error }) {
       {c.draw && <Tarot draw={c.draw} />}
       {c.cast && <Hexagram cast={c.cast} date={c.castDate} question={c.question} />}
       {c.gua && <Gua gua={c.gua} />}
+      {c.scopeNotice && <p className="time-notice">{c.scopeNotice}</p>}
       {c.transitsNow && <Transits t={c.transitsNow} events={c.events} sunSign={c.sunSign} />}
       {c.liuNian && <p className="muted">流年 {c.liuNian.year} {c.liuNian.ganZhi}（{c.liuNian.shengXiao}）</p>}
       <h3>半壶解读{loading && <span className="cursor">▍</span>}</h3>
