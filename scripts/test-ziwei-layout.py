@@ -138,7 +138,10 @@ with sync_playwright() as p:
                             fits_page(page)
                             h=page.locator('h1').first
                             expect(h).to_be_visible()
-                            assert h.bounding_box()['width'] >= min(width-64,400)
+                            # Article H1 is now the actual title inside the padded reading card,
+                            # rather than the removed full-width brand heading.
+                            inset = 100 if route.startswith('/articles/') else 64
+                            assert h.bounding_box()['width'] >= min(width-inset,400)
                             if route=='/pan': expect(page.locator('.modes button')).to_have_count(11)
                             screenshot(page,name);record['status']='passed'
                         except Exception as error:
