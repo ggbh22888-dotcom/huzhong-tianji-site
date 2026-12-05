@@ -107,7 +107,11 @@ with sync_playwright() as p:
                         expect(page.locator('.hz-header')).not_to_be_visible()
                         expect(loc(page,'chartGrid')).to_be_visible()
                         page.emulate_media(media='screen')
-                        loc(page,'langSwitch').locator('button').nth(1 if language.startswith('zh') else 0).click()
+                        if width <= 600:
+                            page.locator('.hz-menu').click()
+                        page.locator('.hz-language button').nth(1 if language.startswith('zh') else 0).click()
+                        if width <= 600:
+                            page.keyboard.press('Escape')
                         expect(page.locator('html')).to_have_attribute('lang','en' if language.startswith('zh') else 'zh-CN')
                         fits_page(page)
                         assert not errors, errors
