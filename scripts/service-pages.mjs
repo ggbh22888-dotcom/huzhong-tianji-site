@@ -1,3 +1,4 @@
+import { staticHeader } from "../lib/site-navigation.mjs";
 // Build detail pages from the existing homepage catalogue; no second price/content source.
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
@@ -31,9 +32,9 @@ for (const [i,s] of services.entries()) {
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(s.zh.n)} · 服务详情 | 壶中天机</title><meta name="description" content="${esc(s.zh.d)}">
 <link rel="canonical" href="https://huzhongtianji.netlify.app${url(i)}"><link rel="icon" href="/huzhong-icon-20261016.png">
-<link rel="stylesheet" href="/service-detail.css"><script src="/service-detail.js" defer></script></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap"><link rel="stylesheet" href="/service-detail.css"><link rel="stylesheet" href="/brand-shell.css"><script src="/brand-shell.js" defer></script><script src="/service-detail.js" defer></script></head>
 <body><a class="skip" href="#service-content">${pair('跳至服务内容','Skip to service content')}</a>
-<header class="page-header"><a href="/#services" class="brand"><img src="/brand-logo.png" width="264" height="88" alt="壶中天机 Huzhong Tianji"></a><nav aria-label="Language"><button type="button" data-language="zh" aria-pressed="true">中</button><button type="button" data-language="en" aria-pressed="false">EN</button></nav></header>
+${staticHeader()}
 <main id="service-content"><div class="reading-tools"><a href="/#services">← ${pair('返回八项服务','All eight services')}</a><button type="button" id="enlarge" aria-pressed="false" hidden>${pair('放大文字 ＋','Larger text ＋')}</button></div>
 ${panels}
 <div class="actions"><a class="order" href="${esc(s.link)}" target="_blank" rel="noopener">${pair('立即订购 ↗','Order now ↗')}</a><a class="inquiry" href="${esc(inquiry)}" target="_blank" rel="noopener">${pair('购买前先问 →','Ask before ordering →')}</a></div>

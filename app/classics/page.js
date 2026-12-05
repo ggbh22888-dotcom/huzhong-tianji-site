@@ -3,7 +3,7 @@ export const metadata = { title: "壺中典籍 · 壺中天機", description: "�
 export default function ClassicsPage() {
   return (
     <main className="classics">
-      <header><h1>壺中天機</h1><p className="tagline">壺中典籍 · 经典导读</p><nav className="crumbs"><a href="/">首页</a> · <a href="/pan">壺中排盤</a> · <a href="/articles">文章</a> · <a href="/tools">小工具</a></nav></header>
+      <header><h1>壶中典籍</h1><p className="tagline">壺中典籍 · 经典导读</p></header>
       <p className="muted intro">这些书，是壺中排盘与解读背后的来处。每一本写了它讲什么、怎么读、从哪里入手。引文为公版古籍短句。</p>
       {CLASSICS.map((c) => (
         <section key={c.cat}>

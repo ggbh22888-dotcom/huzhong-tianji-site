@@ -31,7 +31,7 @@ if (!html.includes('src="/report-explorer.js"')) {
 if (!html.includes('src="/ink-layout.js"')) {
   insertBefore('</body>', '<script src="/ink-layout.js" defer></script>');
 }
-if (!html.includes('id="hzc-ziwei-nav"')) {
+if (!html.includes('class="hz-header"') && !html.includes('id="hzc-ziwei-nav"')) {
   insertBefore('      <a href="/tools"', '      <a id="hzc-ziwei-nav" href="/ziwei-chart" data-hzcopy="ziweiNav">紫微命盘</a>');
 }
 if (!html.includes('id="hzc-start"')) {

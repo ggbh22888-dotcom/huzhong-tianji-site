@@ -12,11 +12,11 @@ export async function generateMetadata({ params }) {
 
 export default async function ArticlePage({ params }) {
   const article = getArticle((await params).slug);
-  if (!article) return <main><header><h1>壺中天機</h1></header><p className="muted">没有这篇文章。<a href="/articles">回文章列表</a></p></main>;
+  if (!article) return <main><p className="muted">没有这篇文章。<a href="/articles">回文章列表</a></p></main>;
   const others = ARTICLES.filter((item) => item.slug !== article.slug).slice(0, 3);
   return (
     <main className="article">
-      <header><h1>壺中天機</h1><nav className="crumbs"><a href="/">首页</a> · <a href="/articles">壺中文章</a></nav></header>
+      <header><nav className="crumbs"><a href="/">首页</a> · <a href="/articles">壺中文章</a></nav></header>
       <article className="card">
         <div className="art-meta"><span className="chip jade">{article.tag}</span><span className="muted small">{article.date} · 约 {article.minutes} 分钟 · 半壶</span></div>
         <h1 className="art-title">{article.title}</h1>
