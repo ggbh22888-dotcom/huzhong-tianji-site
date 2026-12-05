@@ -334,7 +334,7 @@ with sync_playwright() as p:
             assert page.evaluate("localStorage.getItem('hztj.history.v1')") is not None
             page.get_by_role('button',name='Clear saved readings and birth details',exact=True).click()
             page.get_by_role('button',name='Confirm clear',exact=True).click()
-            expect(page.get_by_role('status')).to_contain_text('Saving is off')
+            expect(page.get_by_role('region', name='Browser records', exact=True).get_by_role('status')).to_contain_text('Saving is off')
             assert page.evaluate("localStorage.getItem('hztj.history.v1')") is None
             assert page.evaluate("localStorage.getItem('hztj.lastPerson.v1')") is None
             page.get_by_role('checkbox',name='Hour unknown',exact=True).check()
