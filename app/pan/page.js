@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import "./workspace.css";
 import PersonForm, { emptyPerson, personPayload } from "@/app/components/PersonForm";
 import { ChartSet, Tarot, Gua, Reading, Transits, Hexagram } from "@/app/components/Charts";
 import CoinCast from "@/app/components/CoinCast";
@@ -120,45 +119,22 @@ function Pan() {
     finally { clearTimeout(timeout); setLoading(false); }
   }
 
-  const zh = lang.startsWith("zh");
-  const copy = (cn, en) => zh ? cn : en;
-  const modeTitle = t("m_" + mode);
-  const formRef = useRef(null);
-  const resultRef = useRef(null);
-  function selectMode(next) {
-    if (loading) return;
-    setMode(next); setResult(null); setError(""); setCastValues(null); setGranted(false);
-  }
   const showSystems = ["single", "multi", "predict"].includes(mode);
 
   return (
     <>
       <SiteHeader lang={lang} onLanguage={setLang} />
-    <main className="pan-page workspace">
-      <div className="workspace-heading">
-        <div><p className="workspace-eyebrow">HUZHONG TIANJI · {copy("个人探索", "PERSONAL EXPLORATION")}</p>
-          <h1>{copy("我的排盘工作台", "Your reading workspace")}</h1>
-          <p className="workspace-lead">{copy("从一个问题出发，慢慢读懂自己。", "Start with a question. Make room to understand yourself.")}</p></div>
-        <TopBar onNew={() => { if (loading) return; setResult(null); setError(""); setCastValues(null); setGranted(false); setQuestion(""); formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />
-      </div>
-      <div className="workspace-grid">
-        <aside className="workspace-sidebar" aria-label={copy("探索方式", "Reading methods")}>
-          <p className="workspace-label">{copy("选择探索方式", "CHOOSE A READING")}</p>
-          <nav className="modes" aria-label={copy("排盘方式", "Reading type")}>
-            {MODES.map(([k, l], i) => <button key={k} type="button" disabled={loading} className={mode === k ? "on" : ""} aria-pressed={mode === k} title={t("m_" + k)} onClick={() => selectMode(k)}><span className="mode-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><span><b>{zh ? l : t("m_" + k)}</b>{zh && <small>{t("m_" + k)}</small>}</span><span className="mode-arrow" aria-hidden="true">↗</span></button>)}
-          </nav>
-          <div className="workspace-sidebar-note"><span aria-hidden="true">一</span><p>{copy("一份参考，留一份自主。", "A reference for reflection. The choices remain yours.")}</p><a href="/articles">{copy("阅读入门文章 ↗", "Explore the journal ↗")}</a></div>
-        </aside>
-        <div className="workspace-main">
-          <div className="workspace-context"><div><span className="workspace-label">{copy("当前探索", "CURRENT READING")}</span><h2>{modeTitle}</h2></div><span className="workspace-state" role="status">{loading ? copy("正在解读…", "Reading in progress…") : result ? copy("可查看结果", "Result available") : copy("准备开始", "Ready to begin")}</span></div>
-          <nav className="workspace-steps" aria-label={copy("本次阅读", "This reading")}>
-            <a href="#reading-setup"><span>01</span>{copy("资料与问题", "Details & question")}</a>
-            <a href="#reading-output"><span>02</span>{copy("命盘与解读", "Chart & reading")}</a>
-            <a href="#reading-records"><span>03</span>{copy("本机记录", "Local records")}</a>
-          </nav>
-          <div className="workspace-compose">
-      <form ref={formRef} id="reading-setup" onSubmit={submit} className="card workspace-form" aria-label={copy("填写本次资料", "Reading details")}>
-        <div className="workspace-section-heading"><span className="workspace-label">01 / {copy("准备资料", "PREPARE")}</span><h3>{copy("这一次，想了解什么？", "What would you like to explore?")}</h3></div>
+    <main className="pan-page">
+      <TopBar onNew={() => { setResult(null); setCastValues(null); setGranted(false); setQuestion(""); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
+      <header>
+        <h1>{lang.startsWith("zh") ? "壶中排盘" : "Your chart & reading"}</h1>
+        <p className="tagline">{t("tagline")}</p>
+
+      </header>
+
+      <nav className="modes">{MODES.map(([k, l]) => <button key={k} type="button" className={mode === k ? "on" : ""} aria-pressed={mode === k} title={t("m_" + k)} onClick={() => { setMode(k); setResult(null); setCastValues(null); setGranted(false); }}>{l}{lang !== "zh-CN" && lang !== "zh-TW" && <small>{t("m_" + k)}</small>}</button>)}</nav>
+
+      <form onSubmit={submit} className="card">
         {showSystems && (
           <div className="systems">
             <span className="muted">{t("systems")}</span>
@@ -166,7 +142,7 @@ function Pan() {
           </div>
         )}
 
-        {hasLast && !["tarot", "yijing", "jiaobei"].includes(mode) && <button type="button" className="ghost" onClick={fillLast}>{t("fill_last")}</button>}
+        {hasLast && mode !== "tarot" && <button type="button" className="ghost" onClick={fillLast}>{t("fill_last")}</button>}
 
         {mode === "single" && <>
           <PersonForm value={p1} onChange={setP1} />
@@ -249,25 +225,12 @@ function Pan() {
           <p className="small muted">{t("save_readings_note")}</p>
         </div>}
         {mode !== "jiaobei" && <button disabled={loading || (mode === "yijing" && !castValues)}>{loading ? t("loading") : mode === "yijing" ? t("interpret") : t("open")}</button>}
-        {error && <p role="alert" className="error">{error}</p>}
+        {error && <p className="error">{error}</p>}
       </form>
 
-      <aside className="workspace-guide" aria-label={copy("填写提示", "Reading guidance")}>
-        <div className="workspace-seal" aria-hidden="true">壶中<br />有天地</div>
-        <p className="workspace-label">{copy("开始之前", "BEFORE YOU BEGIN")}</p>
-        <h3>{copy("给自己一点时间。", "Take a little time.")}</h3>
-        <p>{["tarot", "yijing", "jiaobei", "dream"].includes(mode) ? copy("围绕一件具体的事，写下你真正想了解的问题。", "Focus on one situation and the question that matters to you.") : copy("核对出生日期、时间与地点。不确定时辰时，请如实选择「时辰不详」。", "Check the birth date, time and place. Select unknown time when you are not sure.")}</p>
-        {showSystems && <div className="workspace-selection"><span>{copy("已选体系", "Selected systems")}</span><strong>{systems.length}<small> / {SYSTEMS.length}</small></strong><p>{systems.map(x => zh ? x : SYS_EN[x]).join(" · ")}</p></div>}
-        <div className="workspace-guide-note"><h4>{copy("资料由你决定是否保留", "You choose what to keep")}</h4><p>{copy("本机记录默认关闭。开启后，只在当前浏览器保存；解读所需资料的发送说明见表单。", "Local saving is off by default. If enabled, records stay in this browser. See the form for what is sent to generate a reading.")}</p></div>
-      </aside>
-      </div>
-      <section id="reading-output" ref={resultRef} className="workspace-output" aria-label={copy("命盘与解读", "Chart and reading")} aria-busy={loading}>
-        <div className="workspace-output-heading"><div><p className="workspace-label">02 / {copy("阅读结果", "YOUR READING")}</p><h2>{copy("命盘与解读", "Chart & reading")}</h2></div>{result && <button type="button" className="ghost" onClick={() => formRef.current?.scrollIntoView({behavior:"smooth"})}>{copy("返回资料 ↑", "Back to details ↑")}</button>}</div>
-        {result ? <Result mode={mode} data={result} loading={loading} error={error} /> : <div className="workspace-empty"><span aria-hidden="true">{loading ? "◌" : "✧"}</span><div><h3>{loading ? copy("正在整理这次阅读", "Preparing your reading") : error ? copy("本次阅读未完成", "This reading did not complete") : mode === "jiaobei" ? copy("掷筊结果会在上方显示", "Your moon-block result appears above") : copy("你的阅读，将在这里展开。", "Your reading will unfold here.")}</h3><p>{loading ? copy("请稍候，结果返回后会在这里显示。", "Please wait. Your results will appear here as they arrive.") : error ? copy("请查看上方提示，核对资料后重试。", "Review the message above and try again.") : copy("先在上方完成资料与问题，再开启本次探索。", "Complete the details above to begin your exploration.")}</p></div></div>}
-      </section>
-      <section id="reading-records" className="local-records workspace-records" aria-label={t("local_records")}>
-        <div className="workspace-output-heading"><div><p className="workspace-label">03 / {copy("留存与回顾", "KEEP & REVISIT")}</p><h2>{t("local_records")}</h2></div><span className="workspace-record-count">{history.length} {copy("份记录", "saved readings")}</span></div>
-        {!history.length && <p className="muted">{copy("这里还没有保存的阅读。你可以在提交前选择是否保留本机记录。", "No saved readings yet. Choose whether to save locally before submitting.")}</p>}
+      {result && <Result mode={mode} data={result} loading={loading} error={error} />}
+
+      <section className="local-records" aria-label={t("local_records")}>
         {(history.length > 0 || hasLast) && (clearConfirm ? <div>
           <p>{t("clear_confirm")}</p>
           <button type="button" className="ghost" onClick={clearSaved}>{t("clear_yes")}</button>
@@ -282,7 +245,6 @@ function Pan() {
         </section>
       )}
 
-      </div></div>
       <footer>{t("footer")}</footer>
     </main></>
   );
