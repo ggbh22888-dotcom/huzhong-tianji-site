@@ -241,7 +241,11 @@ with sync_playwright() as p:
                 expect(page.locator('#hzp-dialog')).to_be_visible(timeout=15000)
                 page.get_by_role('button', name='关闭 / Close', exact=True).click()
                 expect(page.locator('#hzp-dialog')).not_to_be_visible()
+                if width <= 600:
+                    page.locator('.hz-menu').click()
                 page.locator('#btn-' + lang).click()
+                if width <= 600:
+                    page.keyboard.press('Escape')
                 expect(page.locator('.svc-detail-link')).to_have_count(8)
                 catalogue = page.locator('#svcGrid .svc').evaluate_all("""cards => cards.map(c => ({
                     name:c.querySelector('h3').textContent,
