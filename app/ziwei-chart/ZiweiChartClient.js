@@ -1,4 +1,5 @@
 "use client";
+import SiteHeader from "@/app/components/SiteHeader";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import PersonForm, { emptyPerson, personPayload } from "@/app/components/PersonForm";
@@ -324,21 +325,7 @@ function ChartExperience() {
 
   return (
     <div className={styles.page}>
-      <header className={styles.siteHeader}>
-        <a href="/" className={styles.logoLink} aria-label="壶中天机">
-          <img src="/brand-logo.png" alt="壶中天机 HUZHONG TIANJI" />
-        </a>
-        <nav className={styles.nav}>
-          <a href="/">{c.navHome}</a>
-          <a href="/pan?mode=single">{c.navAll}</a>
-          <a href="/articles">{c.navArticles}</a>
-          <a href={`https://wa.me/6580148899?text=${waMessage}`} target="_blank" rel="noreferrer">{c.navContact}</a>
-        </nav>
-        <div className={styles.langSwitch} aria-label="Language">
-          <button type="button" className={isZh ? styles.langOn : ""} onClick={() => setLang("zh-CN")}>中文</button>
-          <button type="button" className={!isZh ? styles.langOn : ""} onClick={() => setLang("en")}>EN</button>
-        </div>
-      </header>
+      <SiteHeader lang={lang} onLanguage={setLang} />
 
       <main>
         <section className={styles.hero}>

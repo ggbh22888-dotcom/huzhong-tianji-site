@@ -50,14 +50,18 @@ with sync_playwright() as p:
             expect(hero).to_have_attribute('data-motion', 'paused')
             expect(hero).to_have_attribute('data-motion-active', 'false')
             expect(motion).to_have_text('播放动画' if language.startswith('zh') else 'Play animation')
-            if width <= 900:
-                menu = page.locator('.menu-btn')
+            if width <= 1100:
+                menu = page.locator('.hz-menu')
                 menu.click()
                 expect(menu).to_have_attribute('aria-expanded','true')
-                expect(page.locator('#hzc-ziwei-nav')).to_be_visible()
+                expect(page.locator('.hz-nav a[href="/ziwei-chart"]')).to_be_visible()
                 page.keyboard.press('Escape')
                 expect(menu).to_have_attribute('aria-expanded','false')
+            if width <= 600:
+                page.locator('.hz-menu').click()
             page.locator('#btn-en').click()
+            if width <= 600:
+                page.keyboard.press('Escape')
             expect(page.locator('#hzc-heading')).to_have_text('Where would you like to begin?')
             expect(motion).to_have_text('Play animation')
             expect(hero).to_have_attribute('data-motion', 'paused')
@@ -237,7 +241,11 @@ with sync_playwright() as p:
                 expect(page.locator('#hzp-dialog')).to_be_visible(timeout=15000)
                 page.get_by_role('button', name='关闭 / Close', exact=True).click()
                 expect(page.locator('#hzp-dialog')).not_to_be_visible()
+                if width <= 600:
+                    page.locator('.hz-menu').click()
                 page.locator('#btn-' + lang).click()
+                if width <= 600:
+                    page.keyboard.press('Escape')
                 expect(page.locator('.svc-detail-link')).to_have_count(8)
                 catalogue = page.locator('#svcGrid .svc').evaluate_all("""cards => cards.map(c => ({
                     name:c.querySelector('h3').textContent,

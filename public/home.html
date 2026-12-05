@@ -161,37 +161,12 @@ footer .c{font-size:12px;color:var(--muted);margin-top:18px;letter-spacing:.1em}
 <link rel="stylesheet" href="contact.css">
 <link rel="stylesheet" href="/site-continuity.css">
 <link rel="stylesheet" href="/home-design.css">
+<link rel="stylesheet" href="/brand-shell.css"><script src="/brand-shell.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#top" data-design="skip">跳至主要内容</a>
 
-<header>
-  <div class="hd">
-    <a class="brand" href="#top">
-      <img src="brand-logo.png" alt="壶中天机 Huzhong Tianji">
-      
-    </a>
-    <nav id="nav">
-      <a href="/pan" data-i18n="nav_pan" style="color:var(--seal)">壺中排盤</a>
-      <a id="hzc-ziwei-nav" href="/ziwei-chart" data-hzcopy="ziweiNav">紫微命盘</a>
-      <a href="/tools" data-i18n="nav_tools">小工具</a>
-      <a href="/articles" data-i18n="nav_articles">文章</a>
-      <a href="/classics" data-i18n="nav_classics">典籍</a>
-      <a href="#compass" data-i18n="nav_compass">壶中罗盘</a>
-      <a href="#approach" data-i18n="nav1">理念</a>
-      <a href="#services" data-i18n="nav2">服务</a>
-      <a href="#draw" data-i18n="nav3">一签</a>
-      <a href="#daily" data-i18n="nav4">日签</a>
-      <a href="#book" data-i18n="nav5">预约</a>
-    </nav>
-    <div class="hd-act">
-      <div class="lang">
-        <button id="btn-zh" class="on" onclick="setLang('zh')">中</button><button id="btn-en" onclick="setLang('en')">EN</button>
-      </div>
-      <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('open')" data-i18n="menu">菜单</button>
-    </div>
-  </div>
-</header>
+<header class="hz-header"><div class="hz-inner"><a class="hz-brand" href="/" aria-label="壶中天机 · Home"><img src="/brand-logo.png" width="228" height="76" alt="壶中天机 Huzhong Tianji"></a><nav class="hz-nav" id="nav" aria-label="主要导航"><a href="/" aria-current="page"><span class="hz-zh">首页</span><span class="hz-en">Home</span></a><a href="/pan"><span class="hz-zh">壶中排盘</span><span class="hz-en">Charts</span></a><a href="/ziwei-chart"><span class="hz-zh">紫微命盘</span><span class="hz-en">Zi Wei</span></a><a href="/tools"><span class="hz-zh">小工具</span><span class="hz-en">Tools</span></a><a href="/#services"><span class="hz-zh">八项服务</span><span class="hz-en">Services</span></a><a href="/articles"><span class="hz-zh">文章</span><span class="hz-en">Articles</span></a><a href="/classics"><span class="hz-zh">典籍</span><span class="hz-en">Classics</span></a></nav><div class="hz-controls"><div class="hz-language" aria-label="Language"><button type="button" id="btn-zh" onclick="setLang(&quot;zh&quot;)">中</button><button type="button" id="btn-en" onclick="setLang(&quot;en&quot;)">EN</button></div><button type="button" class="hz-menu" aria-expanded="false" aria-controls="nav"><span class="hz-zh">菜单</span><span class="hz-en">Menu</span></button></div></div></header>
 
 <!-- ================= 主视觉 ================= -->
 <section class="hero" id="top">
@@ -588,7 +563,9 @@ function t(k){ return T[LANG][k]||T.zh[k]||k; }
 function setLang(l){
   LANG=l; localStorage.setItem('hz-lang',l);
   document.getElementById('btn-zh').classList.toggle('on',l==='zh');
+  document.getElementById('btn-zh').setAttribute('aria-pressed',String(l==='zh'));
   document.getElementById('btn-en').classList.toggle('on',l==='en');
+  document.getElementById('btn-en').setAttribute('aria-pressed',String(l==='en'));
   document.documentElement.lang = l==='zh'?'zh-Hans':'en';
   document.querySelectorAll('[data-i18n]').forEach(function(el){ el.innerHTML=t(el.getAttribute('data-i18n')); });
   renderServices(); renderFaq(); renderDaily();

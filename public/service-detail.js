@@ -12,7 +12,7 @@
     try { localStorage.setItem('hz-lang', lang); localStorage.setItem('hztj.lang', lang === 'zh' ? 'zh-CN' : 'en'); } catch {}
   }
   let saved;
-  try { saved = localStorage.getItem('hz-lang'); } catch {}
+  try { const shared = localStorage.getItem('hztj.lang'); saved = shared ? (shared.startsWith('zh') ? 'zh' : 'en') : localStorage.getItem('hz-lang'); } catch {}
   setLanguage(new URLSearchParams(location.search).get('lang') || saved || 'zh');
   controls.forEach(button => button.addEventListener('click', () => {
     setLanguage(button.dataset.language);

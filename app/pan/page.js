@@ -4,6 +4,7 @@ import PersonForm, { emptyPerson, personPayload } from "@/app/components/PersonF
 import { ChartSet, Tarot, Gua, Reading, Transits, Hexagram } from "@/app/components/Charts";
 import CoinCast from "@/app/components/CoinCast";
 import JiaoBei from "@/app/components/JiaoBei";
+import SiteHeader from "@/app/components/SiteHeader";
 import TopBar from "@/app/components/TopBar";
 import { LangProvider, useLang } from "@/app/components/Lang";
 import { readReadingStream } from "@/lib/reading-stream.mjs";
@@ -19,7 +20,7 @@ import { HISTORY_KEY, PERSON_KEY as LAST_KEY, SAVE_KEY, loadHistory, saveReading
 export default function Home() { return <LangProvider><Pan /></LangProvider>; }
 
 function Pan() {
-  const { t, lang } = useLang();
+  const { t, lang, setLang } = useLang();
   const [mode, setMode] = useState("single");
   const [granted, setGranted] = useState(false); // 擲筊得圣杯
   useEffect(() => { try { const m = new URLSearchParams(window.location.search).get("mode"); if (m && MODES.some(([k]) => k === m)) setMode(m); } catch {} }, []);
@@ -121,12 +122,14 @@ function Pan() {
   const showSystems = ["single", "multi", "predict"].includes(mode);
 
   return (
+    <>
+      <SiteHeader lang={lang} onLanguage={setLang} />
     <main className="pan-page">
       <TopBar onNew={() => { setResult(null); setCastValues(null); setGranted(false); setQuestion(""); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
       <header>
-        <h1>壺中天機</h1>
+        <h1>{lang.startsWith("zh") ? "壶中排盘" : "Your chart & reading"}</h1>
         <p className="tagline">{t("tagline")}</p>
-        <nav className="crumbs"><a href="/">{t("nav_home")}</a> · <a href="/tools">{t("nav_tools")}</a> · <a href="/articles">{t("nav_articles")}</a> · <a href="/classics">{t("nav_classics")}</a></nav>
+
       </header>
 
       <nav className="modes">{MODES.map(([k, l]) => <button key={k} type="button" className={mode === k ? "on" : ""} aria-pressed={mode === k} title={t("m_" + k)} onClick={() => { setMode(k); setResult(null); setCastValues(null); setGranted(false); }}>{l}{lang !== "zh-CN" && lang !== "zh-TW" && <small>{t("m_" + k)}</small>}</button>)}</nav>
@@ -243,7 +246,7 @@ function Pan() {
       )}
 
       <footer>{t("footer")}</footer>
-    </main>
+    </main></>
   );
 }
 

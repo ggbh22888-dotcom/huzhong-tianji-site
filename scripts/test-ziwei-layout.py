@@ -38,14 +38,14 @@ with sync_playwright() as p:
                         assert response and response.status == 200
                         expected_lang = 'zh-CN' if language.startswith('zh') else 'en'
                         expect(page.locator('html')).to_have_attribute('lang',expected_lang)
-                        expect(loc(page,'siteHeader')).to_be_visible()
+                        expect(page.locator('.hz-header')).to_be_visible()
                         assert loc(page,'page').evaluate('(el)=>getComputedStyle(el).getPropertyValue("--hztj-layout-revision").trim()') == 'ziwei-layout-20261015'
                         page.evaluate('document.fonts.ready')
                         fits_page(page)
-                        header = loc(page,'siteHeader').bounding_box()
+                        header = page.locator('.hz-header').bounding_box()
                         hero = loc(page,'heroCopy').bounding_box()
                         heading = loc(page,'hero').locator('h1').bounding_box()
-                        logo = loc(page,'logoLink').locator('img')
+                        logo = page.locator('.hz-brand').locator('img')
                         page.wait_for_function('document.querySelector("header img").naturalWidth > 0')
                         dimensions = logo.bounding_box()
                         assert 100 <= dimensions['width'] <= 280 and dimensions['height'] <= 100
@@ -54,10 +54,14 @@ with sync_playwright() as p:
                         assert hero['width'] >= minimum, str(hero)
                         assert heading['height'] < 300, str(heading)
                         record.update(headerHeight=header['height'], headingWidth=heading['width'], headingHeight=heading['height'], logoWidth=dimensions['width'])
-                        controls = loc(page,'langSwitch').locator('button')
+                        if width <= 600:
+                            page.locator('.hz-menu').click()
+                        controls = page.locator('.hz-language').locator('button')
                         assert controls.count() == 2
                         b0, b1 = controls.nth(0).bounding_box(), controls.nth(1).bounding_box()
                         assert abs(b0['y']-b1['y']) < 3 and max(b0['width'],b1['width']) < 90
+                        if width <= 600:
+                            page.keyboard.press('Escape')
                         for image in page.locator('img').all():
                             box=image.bounding_box()
                             if box: assert box['width'] <= 300, 'Oversized brand artwork'
@@ -100,10 +104,14 @@ with sync_playwright() as p:
                         fits_page(page)
                         if width <= 800: assert loc(page,'basisBlock').bounding_box()['width'] >= width-64
                         page.emulate_media(media='print')
-                        expect(loc(page,'siteHeader')).not_to_be_visible()
+                        expect(page.locator('.hz-header')).not_to_be_visible()
                         expect(loc(page,'chartGrid')).to_be_visible()
                         page.emulate_media(media='screen')
-                        loc(page,'langSwitch').locator('button').nth(1 if language.startswith('zh') else 0).click()
+                        if width <= 600:
+                            page.locator('.hz-menu').click()
+                        page.locator('.hz-language button').nth(1 if language.startswith('zh') else 0).click()
+                        if width <= 600:
+                            page.keyboard.press('Escape')
                         expect(page.locator('html')).to_have_attribute('lang','en' if language.startswith('zh') else 'zh-CN')
                         fits_page(page)
                         assert not errors, errors
@@ -130,7 +138,10 @@ with sync_playwright() as p:
                             fits_page(page)
                             h=page.locator('h1').first
                             expect(h).to_be_visible()
-                            assert h.bounding_box()['width'] >= min(width-64,400)
+                            # Article H1 is now the actual title inside the padded reading card,
+                            # rather than the removed full-width brand heading.
+                            inset = 100 if route.startswith('/articles/') else 64
+                            assert h.bounding_box()['width'] >= min(width-inset,400)
                             if route=='/pan': expect(page.locator('.modes button')).to_have_count(11)
                             screenshot(page,name);record['status']='passed'
                         except Exception as error:

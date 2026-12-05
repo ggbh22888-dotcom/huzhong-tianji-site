@@ -9,9 +9,9 @@ export default function ToolsIndex() {
   return (
     <main>
       <header>
-        <h1>壺中天機</h1>
+        <h1>壶中小工具</h1>
         <p className="tagline">壺中小工具 · 免费 · 即时</p>
-        <nav className="crumbs"><a href="/">首页</a> · <a href="/ziwei-chart">紫微命盘</a> · <a href="/pan">壺中排盤</a> · <a href="/articles">文章</a> · <a href="/classics">典籍</a></nav>
+
       </header>
       <section className="tool-grid">
         {TOOLS.map(([key, name, description, href]) => (

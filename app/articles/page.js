@@ -8,7 +8,7 @@ export const metadata = {
 export default function ArticlesIndex() {
   return (
     <main>
-      <header><h1>壺中天機</h1><p className="tagline">壺中文章 · 半壶随笔</p><nav className="crumbs"><a href="/">首页</a> · <a href="/pan">壺中排盤</a> · <a href="/tools">小工具</a> · <a href="/classics">典籍</a></nav></header>
+      <header><h1>壶中文章</h1><p className="tagline">壺中文章 · 半壶随笔</p></header>
       <section className="art-list">
         {ARTICLES.map((a) => (
           <a key={a.slug} className="card art-card" href={`/articles/${a.slug}`}>
