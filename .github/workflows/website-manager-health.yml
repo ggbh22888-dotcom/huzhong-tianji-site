@@ -46,7 +46,7 @@ jobs:
             const { owner, repo } = context.repo;
             const found = await github.rest.issues.listForRepo({ owner, repo, state: 'all', per_page: 100 });
             const issue = found.data.find(item => item.title === title && !item.pull_request);
-            if (report.status === 'healthy') {
+            if (report.ok) {
               if (issue && issue.state === 'open') {
                 await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: `✅ Site recovered.\n\n${markdown}` });
                 await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });

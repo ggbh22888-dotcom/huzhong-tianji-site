@@ -19,7 +19,21 @@ async function loadConfig() {
   return JSON.parse(await readFile(CONFIG_PATH, "utf8"));
 }
 
-async function timedFetch(url, timeoutMs, { readBody = true } = {}) {
+// A single dropped connection or timeout should not mark a live page as broken.
+// Retry those (and 5xx answers) a couple of times before reporting a failure.
+async function timedFetch(url, timeoutMs, options = {}) {
+  const attempts = 3;
+  let result;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    result = await timedFetchOnce(url, timeoutMs, options);
+    const transient = result.status === 0 || result.status >= 500;
+    if (!transient || attempt === attempts) break;
+    await new Promise(resolve => setTimeout(resolve, 1500 * attempt));
+  }
+  return result;
+}
+
+async function timedFetchOnce(url, timeoutMs, { readBody = true } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const started = Date.now();
