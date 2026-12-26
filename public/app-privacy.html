@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="壶中天机月历隐私政策 · 壺中天機月曆隱私政策 · HuZhong TianJi Calendar Privacy Policy — Data Not Collected." />
+    <link rel="icon" href="data:," />
+    <title>壶中天机月历隐私政策 · Privacy Policy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --cream: #faf3e6;
+        --cream-2: #f3e7d2;
+        --paper: #fffaf0;
+        --plum: #4a2545;
+        --plum-deep: #33182f;
+        --plum-soft: #6d4565;
+        --ink: #33222e;
+        --muted: #7a6472;
+        --line: #e3d2bd;
+        --gold: #b98a3e;
+        --seal: #b3402e;
+        --chip-bg: #f1e3cb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --cream: #241320;
+          --cream-2: #2e1a29;
+          --paper: #2b1826;
+          --plum: #e9d3e2;
+          --plum-deep: #f6eaf1;
+          --plum-soft: #c9a3bd;
+          --ink: #f0e2d8;
+          --muted: #bfa3b2;
+          --line: #4a3042;
+          --gold: #d3a85e;
+          --seal: #e0785f;
+          --chip-bg: #3a2233;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Noto Serif SC", "Noto Serif TC", "Songti SC", "Songti TC", Georgia, serif;
+        line-height: 1.85;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
+
+      /* Header band */
+      header {
+        background: linear-gradient(160deg, #4a2545 0%, #33182f 100%);
+        color: #faf3e6;
+        padding: 44px 20px 36px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      header::after {
+        content: "壶";
+        position: absolute;
+        right: -18px; top: -52px;
+        font-size: 210px; font-weight: 900; line-height: 1;
+        color: rgba(250, 243, 230, 0.07);
+        pointer-events: none;
+      }
+      .seal {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 52px; height: 52px; margin-bottom: 16px;
+        background: #b3402e; color: #fff7ea;
+        font-size: 26px; font-weight: 900; line-height: 1;
+        border-radius: 9px;
+        box-shadow: inset 0 0 0 2px rgba(255, 247, 234, 0.55);
+      }
+      header h1 {
+        margin: 0; font-size: clamp(26px, 6vw, 38px); font-weight: 900;
+        letter-spacing: 0.08em; line-height: 1.35;
+      }
+      header .sub {
+        margin: 10px 0 0; font-size: 15px; letter-spacing: 0.22em;
+        color: #e6cdb8;
+      }
+      header .date {
+        margin: 16px 0 0; font-size: 13.5px; color: #cdb2c4; letter-spacing: 0.06em;
+      }
+
+      /* Language switcher */
+      .langs {
+        display: flex; gap: 6px; justify-content: center;
+        margin: 26px auto 0; max-width: 420px;
+        background: var(--chip-bg);
+        border: 1px solid var(--line);
+        border-radius: 999px; padding: 5px;
+      }
+      .langs button {
+        flex: 1; min-height: 40px; padding: 8px 10px;
+        font: inherit; font-size: 15.5px; font-weight: 600; letter-spacing: 0.06em;
+        color: var(--plum-soft); background: transparent;
+        border: 0; border-radius: 999px; cursor: pointer;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+      .langs button:hover { color: var(--plum-deep); }
+      .langs button[aria-pressed="true"] {
+        background: #4a2545; color: #faf3e6;
+      }
+      @media (prefers-color-scheme: dark) {
+        .langs button[aria-pressed="true"] { background: #faf3e6; color: #33182f; }
+      }
+      .langs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+      /* Summary card */
+      .summary {
+        margin-top: 28px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px 24px;
+        display: flex; gap: 18px; align-items: flex-start;
+      }
+      .summary .badge {
+        flex: none;
+        background: #4a2545; color: #faf3e6;
+        border-radius: 12px; padding: 12px 14px; text-align: center;
+        line-height: 1.45;
+      }
+      @media (prefers-color-scheme: dark) {
+        .summary .badge { background: #faf3e6; color: #33182f; }
+      }
+      .summary .badge b { display: block; font-size: 17px; letter-spacing: 0.08em; }
+      .summary .badge span { font-size: 12px; letter-spacing: 0.1em; opacity: 0.85; }
+      .summary p { margin: 2px 0 0; font-size: 16.5px; }
+      @media (max-width: 520px) {
+        .summary { flex-direction: column; gap: 14px; }
+      }
+
+      /* Policy sections */
+      section.lang { display: none; }
+      section.lang.active { display: block; }
+      .policy { margin-top: 8px; }
+      .policy h2 {
+        font-size: 20px; font-weight: 900; color: var(--plum-deep);
+        letter-spacing: 0.05em; line-height: 1.5;
+        margin: 36px 0 8px;
+        display: flex; align-items: baseline; gap: 12px;
+      }
+      .policy h2 .no {
+        flex: none;
+        font-size: 13px; font-weight: 600; letter-spacing: 0.12em;
+        color: var(--gold);
+        border: 1px solid var(--gold); border-radius: 999px;
+        padding: 1px 10px; transform: translateY(-2px);
+      }
+      .policy p { margin: 8px 0; font-size: 16.5px; }
+      .policy .lead { font-size: 17.5px; margin-top: 28px; }
+      .policy ul { margin: 8px 0; padding-left: 1.35em; }
+      .policy li { margin: 6px 0; font-size: 16.5px; }
+      .policy li::marker { color: var(--seal); }
+      .policy a { color: var(--plum-soft); text-underline-offset: 3px; }
+      .rule {
+        border: 0; border-top: 1px solid var(--line);
+        margin: 40px 0 0;
+      }
+      footer {
+        margin-top: 28px; text-align: center;
+        color: var(--muted); font-size: 14px; line-height: 1.9;
+      }
+      footer .mark { color: var(--gold); letter-spacing: 0.5em; font-size: 12px; }
+
+      @media print {
+        header { background: #fff; color: #33182f; padding: 24px 0 8px; }
+        header .sub, header .date { color: #555; }
+        header::after { display: none; }
+        .langs { display: none; }
+        section.lang { display: block !important; page-break-before: always; }
+        section.lang:first-of-type { page-break-before: auto; }
+        body { background: #fff; }
+        .summary { border-color: #ccc; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="seal" aria-hidden="true">壶</div>
+      <h1 id="page-title">壶中天机月历<br />隐私政策</h1>
+      <p class="sub" id="page-sub">PRIVACY POLICY</p>
+      <p class="date" id="page-date">生效日期：2026 年 12 月 24 日</p>
+    </header>
+
+    <div class="wrap">
+      <nav class="langs" aria-label="Language / 语言 / 語言">
+        <button type="button" data-lang="zh-cn" aria-pressed="true">简体</button>
+        <button type="button" data-lang="zh-tw" aria-pressed="false">繁體</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </nav>
+
+      <!-- ============ 简体中文 ============ -->
+      <section class="lang active" id="lang-zh-cn" lang="zh-CN">
+        <div class="summary">
+          <div class="badge"><b>不收集数据</b><span>DATA NOT COLLECTED</span></div>
+          <p>一句话：<strong>我们不收集你的个人资料。</strong>壶中天机月历没有账号系统，你输入的一切只保存在你的手机里，不会上传到我们的服务器。</p>
+        </div>
+
+        <div class="policy">
+          <p class="lead">本政策说明壶中天机月历（下称「本 App」）如何处理你的资料。简单说：资料留在你的手机里，我们看不到，也不会拿走。</p>
+
+          <h2><span class="no">01</span>我们不收集个人资料</h2>
+          <p>本 App 没有账号系统，不要求注册或登录。你输入的生日、纪念日、特别日子、待办与行程，只保存在你的手机里，不会上传到我们的服务器，我们也无法查看。</p>
+
+          <h2><span class="no">02</span>通讯录（可选）</h2>
+          <p>只有当你主动点「从通讯录导入生日」并允许权限时，本 App 才会读取通讯录中的生日，用来加入生日提醒。读取到的资料只存在你的手机里，不会上传。你可以随时在 iPhone「设置」中关闭通讯录权限。</p>
+
+          <h2><span class="no">03</span>日历（可选）</h2>
+          <p>只有当你主动点「连接 Apple 日历」并允许权限时，本 App 才会读取你 iPhone 日历中的行程并显示（只读）。我们不会修改你的日历，也不会把行程上传到任何服务器。你可以随时在 iPhone「设置」中关闭日历权限。</p>
+
+          <h2><span class="no">04</span>通知</h2>
+          <p>节气提醒与生日、纪念日、特别日子提醒都是手机本地通知，由你的手机直接发出，不经过我们的服务器。</p>
+
+          <h2><span class="no">05</span>收费</h2>
+          <p>本 App 首发全免费，没有订阅、没有内购，我们不处理任何付款资料。</p>
+
+          <h2><span class="no">06</span>删除你的资料</h2>
+          <p>因为资料只存在你的手机里，你可以在 App 内删除自己输入的生日、纪念日、特别日子、待办与行程；删除本 App 时，App 内保存的资料也会一并从手机移除。</p>
+
+          <h2><span class="no">07</span>政策变更</h2>
+          <p>如将来加入电邮注册等新功能，我们会先更新本政策，并在 App 内说明，再让你选择是否使用。</p>
+
+          <h2><span class="no">08</span>联系我们</h2>
+          <p>对本政策有任何疑问，可通过 App Store 本 App 页面上的开发者联系方式，或我们的网站 <a href="https://huzhongtianji.netlify.app/">huzhongtianji.netlify.app</a> 与我们联系。</p>
+        </div>
+      </section>
+
+      <!-- ============ 繁體中文 ============ -->
+      <section class="lang" id="lang-zh-tw" lang="zh-TW">
+        <div class="summary">
+          <div class="badge"><b>不收集數據</b><span>DATA NOT COLLECTED</span></div>
+          <p>一句話：<strong>我們不收集你的個人資料。</strong>壺中天機月曆沒有帳號系統，你輸入的一切只保存在你的手機裡，不會上傳到我們的伺服器。</p>
+        </div>
+
+        <div class="policy">
+          <p class="lead">本政策說明壺中天機月曆（下稱「本 App」）如何處理你的資料。簡單說：資料留在你的手機裡，我們看不到，也不會拿走。</p>
+
+          <h2><span class="no">01</span>我們不收集個人資料</h2>
+          <p>本 App 沒有帳號系統，不要求註冊或登入。你輸入的生日、紀念日、特別日子、待辦與行程，只保存在你的手機裡，不會上傳到我們的伺服器，我們也無法查看。</p>
+
+          <h2><span class="no">02</span>通訊錄（可選）</h2>
+          <p>只有當你主動點「從通訊錄匯入生日」並允許權限時，本 App 才會讀取通訊錄中的生日，用來加入生日提醒。讀取到的資料只存在你的手機裡，不會上傳。你可以隨時在 iPhone「設定」中關閉通訊錄權限。</p>
+
+          <h2><span class="no">03</span>日曆（可選）</h2>
+          <p>只有當你主動點「連接 Apple 日曆」並允許權限時，本 App 才會讀取你 iPhone 日曆中的行程並顯示（唯讀）。我們不會修改你的日曆，也不會把行程上傳到任何伺服器。你可以隨時在 iPhone「設定」中關閉日曆權限。</p>
+
+          <h2><span class="no">04</span>通知</h2>
+          <p>節氣提醒與生日、紀念日、特別日子提醒都是手機本地通知，由你的手機直接發出，不經過我們的伺服器。</p>
+
+          <h2><span class="no">05</span>收費</h2>
+          <p>本 App 首發全免費，沒有訂閱、沒有內購，我們不處理任何付款資料。</p>
+
+          <h2><span class="no">06</span>刪除你的資料</h2>
+          <p>因為資料只存在你的手機裡，你可以在 App 內刪除自己輸入的生日、紀念日、特別日子、待辦與行程；刪除本 App 時，App 內保存的資料也會一併從手機移除。</p>
+
+          <h2><span class="no">07</span>政策變更</h2>
+          <p>如將來加入電郵註冊等新功能，我們會先更新本政策，並在 App 內說明，再讓你選擇是否使用。</p>
+
+          <h2><span class="no">08</span>聯絡我們</h2>
+          <p>對本政策有任何疑問，可透過 App Store 本 App 頁面上的開發者聯絡方式，或我們的網站 <a href="https://huzhongtianji.netlify.app/">huzhongtianji.netlify.app</a> 與我們聯絡。</p>
+        </div>
+      </section>
+
+      <!-- ============ English ============ -->
+      <section class="lang" id="lang-en" lang="en">
+        <div class="summary">
+          <div class="badge"><b>Data Not<br />Collected</b><span>APP STORE PRIVACY LABEL</span></div>
+          <p>In one line: <strong>we do not collect your personal data.</strong> HuZhong TianJi Calendar has no account system, and everything you enter stays on your phone — it is never uploaded to our servers.</p>
+        </div>
+
+        <div class="policy">
+          <p class="lead">This policy explains how HuZhong TianJi Calendar (the “app”) handles your information. In short: your data stays on your phone. We cannot see it, and we do not take it.</p>
+
+          <h2><span class="no">01</span>We do not collect personal data</h2>
+          <p>The app has no account system and does not ask you to register or sign in. The birthdays, anniversaries, special days, to-dos and events you enter stay on your phone and are never uploaded to our servers. We have no way to view them.</p>
+
+          <h2><span class="no">02</span>Contacts (optional)</h2>
+          <p>Only if you tap “Import birthdays from Contacts” and grant permission does the app read birthdays from your contacts, to add them as birthday reminders. What it reads stays on your phone and is never uploaded. You can turn off Contacts permission at any time in iPhone Settings.</p>
+
+          <h2><span class="no">03</span>Calendar (optional)</h2>
+          <p>Only if you tap “Connect Apple Calendar” and grant permission does the app read events from your iPhone calendar to display them (read-only). Nothing in your calendar is modified, and no events are uploaded to any server. You can turn off Calendar permission at any time in iPhone Settings.</p>
+
+          <h2><span class="no">04</span>Notifications</h2>
+          <p>Solar-term reminders and reminders for your saved days are local notifications sent directly by your phone, not through our servers.</p>
+
+          <h2><span class="no">05</span>Charges</h2>
+          <p>The app is free at launch, with no subscriptions and no in-app purchases. We handle no payment details.</p>
+
+          <h2><span class="no">06</span>Deleting your data</h2>
+          <p>Because your data lives only on your phone, you can delete the saved days, to-dos and events you entered inside the app. Deleting the app also removes the data stored within it from your phone.</p>
+
+          <h2><span class="no">07</span>Changes to this policy</h2>
+          <p>If email registration or similar features are added later, we will update this policy first and explain the change in the app before you choose whether to use them.</p>
+
+          <h2><span class="no">08</span>Contact us</h2>
+          <p>Questions about this policy? Reach us through the developer contact on the app’s App Store page, or via our website at <a href="https://huzhongtianji.netlify.app/">huzhongtianji.netlify.app</a>.</p>
+        </div>
+      </section>
+
+      <hr class="rule" />
+      <footer>
+        <div class="mark">· 壶 中 天 机 ·</div>
+        <p id="foot-line">壶中天机月历 · 提醒，不是判决</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var META = {
+          "zh-cn": {
+            title: "壶中天机月历<br />隐私政策",
+            sub: "PRIVACY POLICY",
+            date: "生效日期：2026 年 12 月 24 日",
+            foot: "壶中天机月历 · 提醒，不是判决",
+            docTitle: "壶中天机月历隐私政策 · Privacy Policy",
+            htmlLang: "zh-CN"
+          },
+          "zh-tw": {
+            title: "壺中天機月曆<br />隱私政策",
+            sub: "PRIVACY POLICY",
+            date: "生效日期：2026 年 12 月 24 日",
+            foot: "壺中天機月曆 · 提醒，不是判決",
+            docTitle: "壺中天機月曆隱私政策 · Privacy Policy",
+            htmlLang: "zh-TW"
+          },
+          "en": {
+            title: "HuZhong TianJi Calendar<br />Privacy Policy",
+            sub: "隐私政策 · 隱私政策",
+            date: "Effective date: 24 December 2026",
+            foot: "HuZhong TianJi Calendar · A reminder, not a verdict",
+            docTitle: "HuZhong TianJi Calendar Privacy Policy",
+            htmlLang: "en"
+          }
+        };
+        var buttons = document.querySelectorAll(".langs button");
+
+        function show(lang, pushHash) {
+          if (!META[lang]) lang = "zh-cn";
+          buttons.forEach(function (b) {
+            b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+          });
+          document.querySelectorAll("section.lang").forEach(function (s) {
+            s.classList.toggle("active", s.id === "lang-" + lang);
+          });
+          var m = META[lang];
+          document.getElementById("page-title").innerHTML = m.title;
+          document.getElementById("page-sub").textContent = m.sub;
+          document.getElementById("page-date").textContent = m.date;
+          document.getElementById("foot-line").textContent = m.foot;
+          document.title = m.docTitle;
+          document.documentElement.lang = m.htmlLang;
+          if (pushHash && window.history && history.replaceState) {
+            history.replaceState(null, "", "#" + lang);
+          }
+        }
+
+        buttons.forEach(function (b) {
+          b.addEventListener("click", function () { show(b.dataset.lang, true); });
+        });
+
+        var initial = (location.hash || "").replace("#", "").toLowerCase();
+        if (initial === "zh" || initial === "cn" || initial === "zh-hans") initial = "zh-cn";
+        if (initial === "tw" || initial === "hk" || initial === "zh-hant") initial = "zh-tw";
+        show(META[initial] ? initial : "zh-cn", false);
+      })();
+    </script>
+  </body>
+</html>
