@@ -257,12 +257,15 @@ with sync_playwright() as p:
                 assert len(set(c['detail'] for c in catalogue)) == 8
                 # Native link click also exercises the stretched card target and history.
                 page.locator('.svc-detail-link').first.click()
+                page.wait_for_load_state('load')
+                expect(page.locator('article:visible')).to_have_count(1)
                 expect(page.locator('article:visible h1')).to_have_text(catalogue[0]['name'])
                 page.go_back(wait_until='domcontentloaded')
                 for item in catalogue:
                     response = page.goto(item['detail'], wait_until='domcontentloaded')
                     assert response.status == 200
                     sheet = page.locator('article:visible')
+                    expect(sheet).to_have_count(1)
                     expect(sheet.locator('h1')).to_have_text(item['name'])
                     assert sheet.locator('li').all_text_contents() == item['features']
                     assert ''.join(sheet.locator('.price').inner_text().split()) == ''.join(item['price'].split())
@@ -275,6 +278,7 @@ with sync_playwright() as p:
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2')
                     expect(page.locator('.reading-tools a')).to_have_attribute('href','/#services')
                     page.reload(wait_until='domcontentloaded')
+                    expect(page.locator('article:visible')).to_have_count(1)
                     expect(page.locator('article:visible h1')).to_have_text(item['name'])
                 page.screenshot(path=str(OUT / f'service-detail-{width}-{lang}.png'), full_page=True)
                 results.append({'viewport':str(width), 'locale':lang, 'case':'eight-service-details', 'status':'passed'})
